@@ -45,6 +45,10 @@ const professorSessionKey = "campus-research-professor";
         window.location.href = "applicants.html";
       });
 
+      document.querySelector("#profile").addEventListener("click", () => {
+        window.location.href = "professor-profile.html";
+      });
+
       document.querySelector("#professor-posts").addEventListener("click", () => {
         window.location.href = "professor-posts.html";
       });

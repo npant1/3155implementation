@@ -30,7 +30,6 @@ const backHomeButton = document.querySelector("#back-home");
 const opportunityScreen = document.querySelector("#opportunity-screen");
 const backListingsButton = document.querySelector("#back-listings");
 const professorProfileButton = document.querySelector("#professor-profile");
-const professorContact = document.querySelector("#contact-heading");
 const applyButton = document.querySelector("#apply-button");
 const applicationStatus = document.querySelector("#application-status");
 const applicationStorageKey = "campusResearch:application:opportunity-1";
@@ -599,8 +598,7 @@ document.querySelector("#remove-resume").addEventListener("click", async () => {
   }
 });
 professorProfileButton.addEventListener("click", () => {
-  professorContact.scrollIntoView({ behavior: "smooth", block: "center" });
-  professorContact.focus({ preventScroll: true });
+  window.location.href = "professor-profile.html?returnTo=student-opportunity";
 });
 applyButton.addEventListener("click", () => {
   localStorage.setItem(applicationStorageKey, JSON.stringify({ appliedAt: new Date().toISOString() }));

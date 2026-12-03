@@ -20,6 +20,10 @@ The professor demo links to applicant review and includes a working sign-out.
 The **Posts** tile opens the post builder; its drafts and published posts are
 saved in browser storage only and are not connected to the database or student
 research listings.
+The **Profile** tile opens a design-preview profile with static sample details;
+it is not connected to the professor profile database. Students can open the
+same profile from an opportunity's **Professor Profile** button and return to
+that opportunity.
 Both demo logins are front-end only and are not suitable for real accounts.
 Account registration is not configured.
 

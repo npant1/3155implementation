@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2e5d34">
+    <title>Professor Profile | Campus Research</title>
+    <link rel="stylesheet" href="professor-profile.css">
+  </head>
+  <body>
+    <div class="profile-page">
+      <a class="skip-link" href="#main-content">Skip to content</a>
+      <header class="profile-header">
+        <button id="menu-button" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="explore-menu">
+          <img src="assets/professor-profile-menu.svg" alt="">
+        </button>
+      </header>
+      <nav id="explore-menu" class="menu-panel" aria-label="Account navigation" hidden>
+        <button id="close-menu" class="close-menu" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+        <p class="menu-heading">EXPLORE</p>
+        <div id="professor-menu-links" class="menu-links">
+          <a class="menu-link" href="professor.html">Home</a>
+          <a class="menu-link" href="applicants.html">Applicants</a>
+          <a class="menu-link" href="professor-posts.html">Posts</a>
+          <button class="menu-link logout" type="button">Log Out</button>
+        </div>
+        <div id="student-menu-links" class="menu-links" hidden>
+          <a class="menu-link" href="index.html#home">Home</a>
+          <a class="menu-link" href="index.html#research-listings">Research Listings</a>
+          <button class="menu-link logout" type="button">Log Out</button>
+        </div>
+      </nav>
+
+      <main id="main-content" class="profile-content" tabindex="-1">
+        <a class="back-button" href="professor.html">Back</a>
+        <h1 id="profile-heading">Marlon Mejias</h1>
+
+        <section class="profile-overview" aria-label="Professor credentials">
+          <img class="profile-photo" src="assets/professor-marlon-mejias.jpeg" alt="Marlon Mejias">
+          <p class="degree">Degree: Ph.D. Computer Science</p>
+        </section>
+
+        <section class="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">About Me:</h2>
+          <div class="about-copy">
+            <p>Education: Ph.D., Computer Science, Howard University, 2018 Research Areas: Persuasive Technology, Human Computer Interaction, Computer Science Education, Broadening Participation in Computing About: Dr. Marlon Mejias is an Assistant Professor in the Department of Software and Information Systems at UNC Charlotte. His research interests lie in the field of Socio-technical Systems, Educational Technology and Human Computer Interaction. He is interested in the application of persuasive technology and gamification to solve problems that are socially relevant. The primary thrust of his current research is in designing and implementing a socio-technical approach to improving the holistic education of undergraduate computer science students.</p>
+            <p>Dr. Mejias has a B.Sc. in Systems and Computer Science from Howard University, a M.Sc. in Systems Engineering from The George Washington University and a Ph.D. in Computer Science from Howard University. He has taught, middle school, high school summer enrichment programs, undergraduate and graduate level computer science He has received a “Graduate Certificate in College and University Faculty Preparation” from Howard University as well as the “Essentials of Teaching and Learning, Teaching Certificate” from UNC Charlotte’s Center for Teaching and Learning. He takes a constructivist approach to teaching with many of his classes implemented with an active learning pedagogical approach.</p>
+            <p>Dr. Mejias understands the value of positive role models and strives to be a positive influence within his sphere of influence. He continues to give back to his community in the form of mentorship, teaching and involvement in Broadening Participation in Computing research and activities.</p>
+          </div>
+        </section>
+
+        <section class="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact:</h2>
+          <address>
+            <p>Email:</p>
+            <p><a href="mailto:mmejias@uncc.edu">mmejias@uncc.edu</a></p>
+            <p class="contact-gap">Virtual Office: <span class="zoom-label">Zoom</span></p>
+            <p>Office Hours:</p>
+            <p>11am - 12pm</p>
+          </address>
+        </section>
+      </main>
+      <script src="professor-profile.js" defer></script>
+    </div>
+  </body>
+</html>

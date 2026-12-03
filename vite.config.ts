@@ -10,6 +10,7 @@ export default defineConfig({
         applicants: "applicants.html",
         professor: "professor.html",
         professorPosts: "professor-posts.html",
+        professorProfile: "professor-profile.html",
       },
     },
   },
