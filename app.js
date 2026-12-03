@@ -1,10 +1,16 @@
 const DEMO_USERNAME = "student";
 const DEMO_PASSWORD = "student123";
 const SESSION_KEY = "campus-research-student";
+const DEMO_PROFESSOR_USERNAME = "professor";
+const DEMO_PROFESSOR_PASSWORD = "professor123";
+const PROFESSOR_SESSION_KEY = "campus-research-professor";
 const loginScreen = document.querySelector("#login-screen");
 const loginForm = document.querySelector("#student-login-form");
+const loginTitle = document.querySelector("#login-title");
 const loginError = document.querySelector("#login-error");
 const loginNotice = document.querySelector("#login-notice");
+const loginSubmitButton = document.querySelector("#login-submit");
+const professorLoginLink = document.querySelector("#professor-login-link");
 const studentApp = document.querySelector(".student-app");
 const menuButton = document.querySelector(".menu-button");
 const closeButton = document.querySelector(".menu-close");
@@ -61,11 +67,25 @@ let profilePhotoUrl;
 let resumeMetadata;
 
 function renderRoute() {
+  const isProfessorAuthenticated = sessionStorage.getItem(PROFESSOR_SESSION_KEY) === DEMO_PROFESSOR_USERNAME;
+  if (isProfessorAuthenticated) {
+    window.location.replace("professor.html");
+    return;
+  }
+
   const isAuthenticated = sessionStorage.getItem(SESSION_KEY) === DEMO_USERNAME;
   loginScreen.hidden = isAuthenticated;
   studentApp.hidden = !isAuthenticated;
   if (!isAuthenticated) {
-    document.title = "Student Login | Campus Research";
+    const professorMode = window.location.hash === "#professor-login";
+    loginTitle.textContent = professorMode ? "PROFESSOR LOGIN" : "LOGIN";
+    loginSubmitButton.textContent = professorMode ? "Professor Login" : "Student Login";
+    professorLoginLink.textContent = professorMode ? "Student Login" : "Professor Login";
+    professorLoginLink.href = professorMode ? "#student-login" : "#professor-login";
+    loginError.hidden = true;
+    loginForm.querySelectorAll("input").forEach((input) => input.removeAttribute("aria-invalid"));
+    loginNotice.hidden = true;
+    document.title = professorMode ? "Professor Login | Campus Research" : "Student Login | Campus Research";
     return;
   }
 
@@ -443,14 +463,25 @@ loginForm.addEventListener("submit", (event) => {
   const formData = new FormData(loginForm);
   const username = String(formData.get("username")).trim().toLowerCase();
   const password = String(formData.get("password"));
+  const professorMode = window.location.hash === "#professor-login";
+  const expectedUsername = professorMode ? DEMO_PROFESSOR_USERNAME : DEMO_USERNAME;
+  const expectedPassword = professorMode ? DEMO_PROFESSOR_PASSWORD : DEMO_PASSWORD;
 
-  if (username !== DEMO_USERNAME || password !== DEMO_PASSWORD) {
+  if (username !== expectedUsername || password !== expectedPassword) {
     loginError.hidden = false;
     loginForm.querySelectorAll("input").forEach((input) => input.setAttribute("aria-invalid", "true"));
     loginForm.querySelector("#password").focus();
     return;
   }
 
+  if (professorMode) {
+    sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.setItem(PROFESSOR_SESSION_KEY, DEMO_PROFESSOR_USERNAME);
+    window.location.href = "professor.html";
+    return;
+  }
+
+  sessionStorage.removeItem(PROFESSOR_SESSION_KEY);
   sessionStorage.setItem(SESSION_KEY, DEMO_USERNAME);
   openHome();
 });

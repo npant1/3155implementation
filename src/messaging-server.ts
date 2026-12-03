@@ -8,7 +8,7 @@ import { HttpError, json } from './http-utils.js';
 import { createMessagingRoutes } from './messaging-routes.js';
 
 const ASSETS = ['f11f2','ab844','83cf7','f783a','850ca','dc74e','2117f','8f49d','4184f','1d1ef','59873','2e783','01e82','dfdd3','0c220','3abf1','73998','6c756','69b48','c738a'];
-const PUBLIC_FILES = new Set(['index.html', 'messages.html', 'app.js', 'messaging.js', 'messaging.css', ...ASSETS.map(name => `assets/messaging/${name}.svg`)]);
+const PUBLIC_FILES = new Set(['index.html', 'professor.html', 'messages.html', 'app.js', 'messaging.js', 'messaging.css', ...ASSETS.map(name => `assets/messaging/${name}.svg`)]);
 const APPLICANT_ASSET = /^applicant-assets\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:js|css|svg|png)$/;
 const MIME: Record<string, string> = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png' };
 

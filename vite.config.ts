@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         applicants: "applicants.html",
+        professor: "professor.html",
       },
     },
   },

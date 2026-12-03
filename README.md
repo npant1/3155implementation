@@ -1,8 +1,8 @@
 # Campus Research Portal
 
 The project includes a student home and research listings prototype, a student
-profile, a student sign-in demo, a messaging page, and a
-Figma-inspired professor applicant-review demo.
+profile, a student sign-in demo, a professor home and sign-in demo, a messaging
+page, and a Figma-inspired professor applicant-review demo.
 
 ## Student sign-in and home
 
@@ -13,8 +13,16 @@ demo credentials:
 - Password: `student123`
 
 The sign-in is a front-end demo; credentials and session state are handled in
-the browser and are not suitable for real accounts. Professor sign-in and
-account registration are separate flows and are not configured.
+the browser and are not suitable for real accounts.
+
+Select **Professor Login** on the sign-in page to open the professor home demo:
+
+- Username: `professor`
+- Password: `professor123`
+
+The professor demo links to applicant review and includes a working sign-out.
+Both demo logins are front-end only and are not suitable for real accounts.
+Account registration is not configured.
 
 The student home includes research listing search and filtering, an
 opportunity detail view, and an editable student profile. Profile details,
