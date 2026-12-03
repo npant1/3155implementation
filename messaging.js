@@ -21,11 +21,13 @@ async function renderMessaging() {
   try { ({ user } = await messagingApi('me')); }
   catch (error) {
     if (!current()) return;
+    const canUseDemoAccounts = error.status === 401;
+    const demoButtonState = canUseDemoAccounts ? '' : ' disabled';
     messagingApp.innerHTML = `<main id="main-content" class="msg-entry"><p class="eyebrow">CAMPUS RESEARCH</p><h1>Messages</h1><p>Connect students and professors around research opportunities.</p>
       <a class="msg-applicants" href="/applicants.html">Professor applicant review demo</a>
-      <p class="msg-demo">Local development demo. Choose a synthetic sample account; production authentication is not configured.</p>
-      <button data-message-role="STUDENT">Continue as sample student</button><button data-message-role="PROFESSOR">Continue as sample professor</button>
-      <p id="msg-entry-status" role="status">${error.status === 401 ? '' : messageEscape(error.message)}</p></main>`;
+      <p class="msg-demo">Sample accounts require the Node messaging server and seeded local database. A static file server cannot handle sign-in or messages.</p>
+      <button data-message-role="STUDENT"${demoButtonState}>Continue as sample student</button><button data-message-role="PROFESSOR"${demoButtonState}>Continue as sample professor</button>
+      <p id="msg-entry-status" role="status">${canUseDemoAccounts ? '' : messageEscape(error.message)}</p></main>`;
     document.querySelectorAll('[data-message-role]').forEach(button => { button.onclick = async () => {
       document.querySelectorAll('[data-message-role]').forEach(v => { v.disabled = true; });
       try { await messagingApi('dev-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: button.dataset.messageRole }) }); if (current()) void renderMessaging(); }

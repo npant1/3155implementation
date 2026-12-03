@@ -14,6 +14,7 @@ before(async () => {
   root = await mkdtemp(join(tmpdir(), 'applicants-page-'));
   await mkdir(join(root, 'dist', 'applicant-assets'), { recursive: true });
   await writeFile(join(root, 'index.html'), '<title>Messages | Campus Research</title>');
+  await writeFile(join(root, 'messages.html'), '<title>Messages page</title><script src="messaging.js"></script>');
   await writeFile(join(root, 'dist', 'applicants.html'), '<script type="module" src="/applicant-assets/applicants-test.js"></script><link rel="stylesheet" href="/applicant-assets/applicants-test.css">');
   await writeFile(join(root, 'dist', 'applicant-assets', 'applicants-test.js'), 'export {};');
   await writeFile(join(root, 'dist', 'applicant-assets', 'applicants-test.css'), 'body { color: black; }');
@@ -37,6 +38,10 @@ test('serves the messaging home and allowlisted built applicant assets', async (
   const home = await fetch(base);
   assert.equal(home.status, 200);
   assert.match(await home.text(), /Messages \| Campus Research/);
+
+  const messages = await fetch(`${base}/messages.html`);
+  assert.equal(messages.status, 200);
+  assert.match(await messages.text(), /messaging\.js/);
 
   const page = await fetch(`${base}/applicants.html`);
   assert.equal(page.status, 200);

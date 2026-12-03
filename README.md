@@ -41,6 +41,9 @@ the applicant demo is not wired to those server-side operations.
 
 ## Run locally
 
+In VS Code, press F5 and choose **Launch student portal**. This starts a
+static preview on port 8080.
+
 For a quick preview of the static student home, run a local server from the
 project directory:
 
@@ -49,6 +52,8 @@ python3 -m http.server 8000
 ```
 
 Open <http://127.0.0.1:8000/> in a browser.
+This static preview does not run the messaging API, so the sample-account
+buttons on the messages page require the full setup below.
 
 For the complete messaging project, Node.js 24 and npm are required. Follow the
 [database setup](docs/DATABASE.md); it configures a local-only PostgreSQL
@@ -65,6 +70,8 @@ npm start
 `npm start` builds the applicant page and starts the messaging server. To
 preview only the applicant UI without the messaging database, run
 `npm run dev`; Vite opens `/applicants.html`.
+After starting the server, use Messaging from the student home or open
+<http://127.0.0.1:8000/messages.html#/messages>.
 
 If port 8000 is occupied, set `PORT=8001` before `npm start` and open
 <http://127.0.0.1:8001/>.

@@ -19,6 +19,7 @@ const noResults = document.querySelector("#no-results");
 const listingCards = [...document.querySelectorAll(".listing-card")];
 const researchListingsButton = document.querySelector("#research-listings");
 const openProfileButton = document.querySelector("#open-profile");
+const openMessagingButton = document.querySelector("#open-messaging");
 const homeLogoutButton = document.querySelector("#home-logout");
 const backHomeButton = document.querySelector("#back-home");
 const opportunityScreen = document.querySelector("#opportunity-screen");
@@ -464,6 +465,9 @@ document.querySelectorAll("[data-login-notice]").forEach((link) => {
 
 researchListingsButton.addEventListener("click", openListings);
 openProfileButton.addEventListener("click", () => navigateTo("profile"));
+openMessagingButton.addEventListener("click", () => {
+  window.location.href = "messages.html";
+});
 homeLogoutButton.addEventListener("click", logoutStudent);
 backHomeButton.addEventListener("click", openHome);
 backListingsButton.addEventListener("click", () => navigateTo("research-listings"));
