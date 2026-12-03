@@ -4,21 +4,17 @@ The project includes a student home and research listings prototype, a student
 profile, a student sign-in demo, a professor home and sign-in demo, a messaging
 page, and a Figma-inspired professor applicant-review demo.
 
-## Student sign-in and home
+## Demo sign-in and home
 
-Open `index.html` to view the student sign-in and home prototype. Use these
-demo credentials:
+Open `index.html` and enter the credentials for either demo account:
 
-- Username: `student`
-- Password: `student123`
+- Student: `student` / `student123`
+- Professor: `professor` / `professor123`
 
-The sign-in is a front-end demo; credentials and session state are handled in
-the browser and are not suitable for real accounts.
-
-Select **Professor Login** on the sign-in page to open the professor home demo:
-
-- Username: `professor`
-- Password: `professor123`
+The shared sign-in form routes students to the student home and professors to
+the professor home based on their credentials. Sign-in is a front-end demo;
+credentials and session state are handled in the browser and are not suitable
+for real accounts.
 
 The professor demo links to applicant review and includes a working sign-out.
 Both demo logins are front-end only and are not suitable for real accounts.

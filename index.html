@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#2f6038">
-    <title>Student Login | Campus Research</title>
+    <title>Login | Campus Research</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -12,7 +12,7 @@
       <section class="login-stack" aria-labelledby="login-title">
         <div class="login-panel">
           <h1 id="login-title">LOGIN</h1>
-          <form id="student-login-form">
+          <form id="login-form">
             <label class="visually-hidden" for="username">Username</label>
             <input id="username" name="username" type="text" placeholder="USERNAME" autocomplete="username" autocapitalize="none" required>
             <label class="visually-hidden" for="password">Password</label>
@@ -22,8 +22,7 @@
           <p id="login-notice" class="login-notice" role="status" hidden></p>
         </div>
         <div class="login-actions">
-          <a class="login-action" id="professor-login-link" href="#professor-login">Professor Login</a>
-          <button class="login-action" id="login-submit" type="submit" form="student-login-form">Student Login</button>
+          <button class="login-action" id="login-submit" type="submit" form="login-form">Log In</button>
         </div>
         <a class="login-action signup-action" href="#sign-up" data-login-notice="Account registration is a separate flow and isn't configured in this demo.">Sign Up</a>
       </section>
