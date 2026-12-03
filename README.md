@@ -1,20 +1,29 @@
-# 3155implementation
-something
-
-Need Done : 
-1) rest of User Stories/Issues
-2) Sprint Board
-3) 
-
-## Student home
-
-Open `index.html` to view the student home screen. The hamburger opens the Explore menu, with links to Home, Research Listings, Profile, and Log Out. Profile, research listings, messaging, and logout actions are presented as buttons; their behavior can be connected when the related features are integrated.
 # Campus Research Portal
+
+The project includes a student home and research listings prototype, a student
+profile, a student sign-in demo, a messaging page, and a
+Figma-inspired professor applicant-review demo.
+
+## Student sign-in and home
+
+Open `index.html` to view the student sign-in and home prototype. Use these
+demo credentials:
+
+- Username: `student`
+- Password: `student123`
+
+The sign-in is a front-end demo; credentials and session state are handled in
+the browser and are not suitable for real accounts. Professor sign-in and
+account registration are separate flows and are not configured.
+
+The student home includes research listing search and filtering, an
+opportunity detail view, and an editable student profile. Profile details,
+applications, and resume metadata are stored in the browser.
+
+## Messaging and applicant review
 
 The local project includes a student/professor messaging page and a
 Figma-inspired professor applicant-review demo.
-
-## Features
 
 - Find professors or students by name, research topic, department or major.
 - Open or start a conversation, send messages in either direction, and view
@@ -32,7 +41,16 @@ the applicant demo is not wired to those server-side operations.
 
 ## Run locally
 
-Requires Node.js 24 and npm. For the messaging database, follow the
+For a quick preview of the static student home, run a local server from the
+project directory:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open <http://127.0.0.1:8000/> in a browser.
+
+For the complete messaging project, Node.js 24 and npm are required. Follow the
 [database setup](docs/DATABASE.md); it configures a local-only PostgreSQL
 database and sample data.
 
@@ -44,12 +62,12 @@ npm run db:seed
 npm start
 ```
 
-Open **http://127.0.0.1:8000/**. `npm start` builds the applicant page and
-starts the messaging server. To preview only the applicant UI without the
-messaging database, run `npm run dev`; Vite opens `/applicants.html`.
+`npm start` builds the applicant page and starts the messaging server. To
+preview only the applicant UI without the messaging database, run
+`npm run dev`; Vite opens `/applicants.html`.
 
 If port 8000 is occupied, set `PORT=8001` before `npm start` and open
-**http://127.0.0.1:8001/**.
+<http://127.0.0.1:8001/>.
 
 ## Test
 

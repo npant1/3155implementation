@@ -1,3 +1,11 @@
+const DEMO_USERNAME = "student";
+const DEMO_PASSWORD = "student123";
+const SESSION_KEY = "campus-research-student";
+const loginScreen = document.querySelector("#login-screen");
+const loginForm = document.querySelector("#student-login-form");
+const loginError = document.querySelector("#login-error");
+const loginNotice = document.querySelector("#login-notice");
+const studentApp = document.querySelector(".student-app");
 const menuButton = document.querySelector(".menu-button");
 const closeButton = document.querySelector(".menu-close");
 const menu = document.querySelector("#explore-menu");
@@ -11,6 +19,7 @@ const noResults = document.querySelector("#no-results");
 const listingCards = [...document.querySelectorAll(".listing-card")];
 const researchListingsButton = document.querySelector("#research-listings");
 const openProfileButton = document.querySelector("#open-profile");
+const homeLogoutButton = document.querySelector("#home-logout");
 const backHomeButton = document.querySelector("#back-home");
 const opportunityScreen = document.querySelector("#opportunity-screen");
 const backListingsButton = document.querySelector("#back-listings");
@@ -51,6 +60,14 @@ let profilePhotoUrl;
 let resumeMetadata;
 
 function renderRoute() {
+  const isAuthenticated = sessionStorage.getItem(SESSION_KEY) === DEMO_USERNAME;
+  loginScreen.hidden = isAuthenticated;
+  studentApp.hidden = !isAuthenticated;
+  if (!isAuthenticated) {
+    document.title = "Student Login | Campus Research";
+    return;
+  }
+
   const route = window.location.hash.slice(1);
   const showOpportunity = route === "opportunity-1";
   const showProfile = route === "profile";
@@ -75,6 +92,12 @@ function renderRoute() {
   } else {
     document.title = "Student Home | Campus Research";
   }
+}
+
+function logoutStudent() {
+  sessionStorage.removeItem(SESSION_KEY);
+  window.location.hash = "student-login";
+  renderRoute();
 }
 
 function navigateTo(route) {
@@ -403,12 +426,45 @@ menu.addEventListener("click", (event) => {
       openHome();
     } else if (link.hash === "#profile") {
       navigateTo("profile");
+    } else if (link.hash === "#logout") {
+      logoutStudent();
     }
   }
 });
 
+loginForm.addEventListener("input", () => {
+  loginError.hidden = true;
+  loginForm.querySelectorAll("input").forEach((input) => input.removeAttribute("aria-invalid"));
+});
+
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(loginForm);
+  const username = String(formData.get("username")).trim().toLowerCase();
+  const password = String(formData.get("password"));
+
+  if (username !== DEMO_USERNAME || password !== DEMO_PASSWORD) {
+    loginError.hidden = false;
+    loginForm.querySelectorAll("input").forEach((input) => input.setAttribute("aria-invalid", "true"));
+    loginForm.querySelector("#password").focus();
+    return;
+  }
+
+  sessionStorage.setItem(SESSION_KEY, DEMO_USERNAME);
+  openHome();
+});
+
+document.querySelectorAll("[data-login-notice]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    loginNotice.textContent = link.dataset.loginNotice;
+    loginNotice.hidden = false;
+  });
+});
+
 researchListingsButton.addEventListener("click", openListings);
 openProfileButton.addEventListener("click", () => navigateTo("profile"));
+homeLogoutButton.addEventListener("click", logoutStudent);
 backHomeButton.addEventListener("click", openHome);
 backListingsButton.addEventListener("click", () => navigateTo("research-listings"));
 document.querySelector("#back-profile").addEventListener("click", openHome);

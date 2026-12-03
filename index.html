@@ -4,11 +4,31 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#2f6038">
-    <title>Student Home | Campus Research</title>
+    <title>Student Login | Campus Research</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div class="student-app">
+    <main class="login-screen" id="login-screen">
+      <section class="login-stack" aria-labelledby="login-title">
+        <div class="login-panel">
+          <h1 id="login-title">LOGIN</h1>
+          <form id="student-login-form">
+            <label class="visually-hidden" for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="USERNAME" autocomplete="username" autocapitalize="none" required>
+            <label class="visually-hidden" for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="PASSWORD" autocomplete="current-password" required>
+            <p id="login-error" class="login-error" role="alert" hidden>Invalid username or password.</p>
+          </form>
+          <p id="login-notice" class="login-notice" role="status" hidden></p>
+        </div>
+        <div class="login-actions">
+          <a class="login-action" href="#professor-login" data-login-notice="Professor sign in is a separate flow and isn't included in this demo.">Professor Login</a>
+          <button class="login-action" type="submit" form="student-login-form">Student Login</button>
+        </div>
+        <a class="login-action signup-action" href="#sign-up" data-login-notice="Account registration is a separate flow and isn't configured in this demo.">Sign Up</a>
+      </section>
+    </main>
+    <div class="student-app" hidden>
       <header class="top-bar">
         <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="explore-menu">
           <img src="assets/figma-menu.svg" alt="">
@@ -48,7 +68,7 @@
               </svg>
               <span>Research Listings</span>
             </button>
-            <button class="navigation-button" type="button">
+            <button class="navigation-button" id="home-logout" type="button">
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 5.5h16v12H9l-5 4v-16Z"></path>
               </svg>

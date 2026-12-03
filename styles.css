@@ -968,3 +968,171 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+.login-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #fff;
+  background: #cecece;
+  font-family: Arial, sans-serif;
+}
+
+.login-stack {
+  width: min(440px, max(280px, 40vw), calc(100vw - 40px));
+}
+
+.login-panel {
+  min-height: clamp(300px, 52vh, 420px);
+  padding: clamp(28px, 5.5vh, 44px) clamp(24px, 6vw, 48px);
+  background: #2f6038;
+}
+
+.login-panel h1 {
+  margin: 0 0 clamp(32px, 7.5vh, 57px);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.16;
+  text-align: center;
+}
+
+.login-panel form {
+  position: relative;
+  display: grid;
+  gap: clamp(20px, 5vh, 38px);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.login-panel input {
+  width: 100%;
+  height: clamp(32px, 5vh, 44px);
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  color: #fff;
+  background: #808080;
+  font-size: clamp(9px, 1vw, 12px);
+}
+
+.login-panel input::placeholder {
+  color: #b7b7b7;
+  opacity: 1;
+}
+
+.login-panel input:focus {
+  box-shadow: 0 0 0 2px #a4a5ff;
+}
+
+.login-panel input[aria-invalid="true"] {
+  box-shadow: 0 0 0 2px #ffc3c3;
+}
+
+.login-error {
+  position: absolute;
+  right: -24px;
+  bottom: -34px;
+  left: -24px;
+  margin: 0;
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+}
+
+.login-error[hidden] {
+  display: none;
+}
+
+.login-notice {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.login-actions {
+  display: flex;
+  gap: clamp(12px, 3vw, 18px);
+  margin: clamp(12px, 2vh, 14px) 8px 0;
+}
+
+.login-action {
+  min-width: 0;
+  height: clamp(22px, 3.8vh, 30px);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  background: #898bff;
+  font-family: Arial, sans-serif;
+  font-size: clamp(8px, 0.9vw, 11px);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.login-action:hover {
+  background: #7679f0;
+}
+
+.signup-action {
+  width: clamp(100px, 28vw, 140px);
+  margin: clamp(12px, 1.8vh, 13px) auto 0;
+}
+
+@media (max-width: 320px) {
+  .login-screen {
+    padding: 12px;
+  }
+
+  .login-stack {
+    width: 100%;
+  }
+
+  .login-panel {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (max-height: 520px) {
+  .login-screen {
+    place-items: start center;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .login-stack {
+    transform: none;
+  }
+
+  .login-panel {
+    min-height: 260px;
+  }
+
+  .login-panel h1 {
+    margin-bottom: 24px;
+  }
+
+  .login-panel form {
+    gap: 24px;
+  }
+}
