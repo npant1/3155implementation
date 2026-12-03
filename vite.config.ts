@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         applicants: "applicants.html",
         professor: "professor.html",
+        professorPosts: "professor-posts.html",
       },
     },
   },

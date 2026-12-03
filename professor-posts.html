@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#285b39">
+    <title>My Posts | Campus Research</title>
+    <link rel="stylesheet" href="professor-posts.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="professor.html" aria-label="Return to professor home">Professor Home</a>
+      <input id="post-search" class="top-search" type="search" placeholder="Search my posts" aria-label="Search my posts">
+      <nav class="top-nav" aria-label="Professor navigation">
+        <button id="nav-posts" type="button" aria-current="page">My Posts</button>
+        <button id="nav-create" type="button">Create Post</button>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+      <section id="posts-view" aria-labelledby="posts-heading">
+        <div class="page-heading">
+          <div>
+            <h1 id="posts-heading" tabindex="-1">My Posts</h1>
+            <p class="subtitle">Manage your research opportunities and drafts.</p>
+          </div>
+          <button id="create-post" class="button button-primary button-compact" type="button">Create Post</button>
+        </div>
+        <div id="post-list" class="post-list"></div>
+      </section>
+
+      <section id="builder-view" hidden aria-labelledby="builder-heading">
+        <button id="back-to-posts" class="back-button" type="button">Back</button>
+        <div class="panel">
+          <div class="form-heading">
+            <div>
+              <h1 id="builder-heading" tabindex="-1">Post Builder</h1>
+              <p class="subtitle">Create a research opportunity for students.</p>
+            </div>
+            <span id="builder-status" class="status-badge">Draft</span>
+          </div>
+
+          <form id="post-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="post-title">Title <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="post-title" name="title" type="text" maxlength="120" placeholder="e.g. Computer Vision for Robotics" required>
+              </div>
+
+              <div class="field">
+                <label for="post-description">Description <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="post-description" name="description" maxlength="3000" placeholder="Describe the research opportunity and what students will work on." required></textarea>
+              </div>
+
+              <div class="field">
+                <label id="research-label" for="research-area">Research area <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="research-picker">
+                  <input id="research-area" name="researchArea" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="research-options" aria-labelledby="research-label" placeholder="Search research areas" autocomplete="off" required>
+                  <ul id="research-options" class="option-list" role="listbox" hidden></ul>
+                </div>
+                <p class="field-hint">Type to filter, then select a research area.</p>
+              </div>
+
+              <div class="field">
+                <label for="responsibilities">Responsibilities <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="responsibilities" class="list-input" name="responsibilities" placeholder="Add one responsibility per line." required></textarea>
+                <p class="field-hint">Enter each responsibility on a new line.</p>
+              </div>
+
+              <div class="field">
+                <label for="goals">Goals <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="goals" class="list-input" name="goals" placeholder="Add one goal per line." required></textarea>
+                <p class="field-hint">Enter each goal on a new line.</p>
+              </div>
+
+              <div class="field">
+                <label for="prerequisites">Prerequisites <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="prerequisites" class="list-input" name="prerequisites" placeholder="Add one prerequisite per line." required></textarea>
+                <p class="field-hint">Enter each prerequisite on a new line.</p>
+              </div>
+
+              <div class="field">
+                <label for="duration">Project duration <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="duration" name="duration" type="text" maxlength="100" placeholder="e.g. Winter 2026–Spring 2027" required>
+              </div>
+
+              <div class="field">
+                <label for="hours-per-week">Hours per week <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="hours-per-week" name="hoursPerWeek" type="text" maxlength="50" placeholder="e.g. 8–10 hours" required>
+              </div>
+
+              <div class="field">
+                <label for="deadline">Application deadline <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="deadline" name="deadline" type="date" required>
+                <p class="field-hint">Applications close at 11:59 PM on this date.</p>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <p class="field-hint">Posts are saved in this browser only and won't appear in the student portal.</p>
+              <div class="form-actions">
+                <button id="save-draft" class="button" type="button">Save draft</button>
+                <button class="button button-primary" type="submit">Publish post</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="professor-posts.js" defer></script>
+  </body>
+</html>

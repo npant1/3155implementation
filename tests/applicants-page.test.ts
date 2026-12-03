@@ -14,7 +14,12 @@ before(async () => {
   root = await mkdtemp(join(tmpdir(), 'applicants-page-'));
   await mkdir(join(root, 'dist', 'applicant-assets'), { recursive: true });
   await writeFile(join(root, 'index.html'), '<title>Messages | Campus Research</title>');
-  await writeFile(join(root, 'professor.html'), '<title>Professor Home | Campus Research</title>');
+  await writeFile(join(root, 'professor.html'), '<title>Professor Home | Campus Research</title><link rel="stylesheet" href="professor.css"><script src="professor.js"></script>');
+  await writeFile(join(root, 'professor.css'), 'body { color: black; }');
+  await writeFile(join(root, 'professor.js'), 'window.professorHomeLoaded = true;');
+  await writeFile(join(root, 'professor-posts.html'), '<title>Professor Post Builder | Campus Research</title><link rel="stylesheet" href="professor-posts.css"><script src="professor-posts.js"></script>');
+  await writeFile(join(root, 'professor-posts.css'), 'body { color: black; }');
+  await writeFile(join(root, 'professor-posts.js'), 'window.professorPostsLoaded = true;');
   await writeFile(join(root, 'messages.html'), '<title>Messages page</title><script src="messaging.js"></script>');
   await writeFile(join(root, 'dist', 'applicants.html'), '<script type="module" src="/applicant-assets/applicants-test.js"></script><link rel="stylesheet" href="/applicant-assets/applicants-test.css">');
   await writeFile(join(root, 'dist', 'applicant-assets', 'applicants-test.js'), 'export {};');
@@ -35,7 +40,7 @@ after(async () => {
   if (root) await rm(root, { recursive: true, force: true });
 });
 
-test('serves the messaging home and allowlisted built applicant assets', async () => {
+test('serves messaging, professor pages, and allowlisted built applicant assets', async () => {
   const home = await fetch(base);
   assert.equal(home.status, 200);
   assert.match(await home.text(), /Messages \| Campus Research/);
@@ -47,6 +52,28 @@ test('serves the messaging home and allowlisted built applicant assets', async (
   const professor = await fetch(`${base}/professor.html`);
   assert.equal(professor.status, 200);
   assert.match(await professor.text(), /Professor Home \| Campus Research/);
+
+  for (const [path, contentType] of [
+    ['/professor.css', /text\/css/],
+    ['/professor.js', /javascript/],
+  ] as const) {
+    const response = await fetch(`${base}${path}`);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type') ?? '', contentType);
+  }
+
+  const professorPosts = await fetch(`${base}/professor-posts.html`);
+  assert.equal(professorPosts.status, 200);
+  assert.match(await professorPosts.text(), /Professor Post Builder \| Campus Research/);
+
+  for (const [path, contentType] of [
+    ['/professor-posts.css', /text\/css/],
+    ['/professor-posts.js', /javascript/],
+  ] as const) {
+    const response = await fetch(`${base}${path}`);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type') ?? '', contentType);
+  }
 
   const page = await fetch(`${base}/applicants.html`);
   assert.equal(page.status, 200);

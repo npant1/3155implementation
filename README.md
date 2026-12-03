@@ -17,6 +17,9 @@ credentials and session state are handled in the browser and are not suitable
 for real accounts.
 
 The professor demo links to applicant review and includes a working sign-out.
+The **Posts** tile opens the post builder; its drafts and published posts are
+saved in browser storage only and are not connected to the database or student
+research listings.
 Both demo logins are front-end only and are not suitable for real accounts.
 Account registration is not configured.
 
